@@ -1,0 +1,28 @@
+# Root .gitignore for both TPs (Book_Reading_tracker_TP and Putting_everything_together_TP)
+
+# Node / npm
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Environment files
+.env
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+/dist
+/build
+
+# Optional: ignore node_modules in nested projects too
+**/node_modules/

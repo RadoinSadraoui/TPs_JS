@@ -1,0 +1,53 @@
+extends layout
+
+block
+  h2.text-2xl.mb-4 Books
+
+  form(action='/books/add' method='post' class='grid grid-cols-1 md:grid-cols-2 gap-3 mb-6')
+    input(type='text' name='title' placeholder='Title' required class='mt-1 block w-full rounded border-gray-300')
+    input(type='text' name='author' placeholder='Author' required class='mt-1 block w-full rounded border-gray-300')
+    input(type='number' name='pages' placeholder='Pages' min='1' required class='mt-1 block w-full rounded border-gray-300')
+    input(type='number' name='pagesRead' placeholder='Pages read' min='0' value='0' class='mt-1 block w-full rounded border-gray-300')
+    select(name='status' class='mt-1 block w-full rounded border-gray-300')
+      option Read
+      option Re-read
+      option DNF
+      option Currently reading
+      option Returned Unread
+      option Want to read
+    select(name='format' class='mt-1 block w-full rounded border-gray-300')
+      option Print
+      option PDF
+      option Ebook
+      option AudioBook
+    input(type='number' name='price' placeholder='Price' step='0.01' value='0' class='mt-1 block w-full rounded border-gray-300')
+    input(type='text' name='suggestedBy' placeholder='Suggested by' class='mt-1 block w-full rounded border-gray-300')
+    div
+      button(type='submit' class='px-4 py-2 bg-green-600 text-white rounded') Add Book
+
+  if books && books.length
+    .space-y-4
+      each book in books
+        .border.rounded.p-4.bg-white.flex.items-start.justify-between
+          .flex-1
+            .text-lg.font-semibold #{book.title} <span class='text-sm text-gray-500'>by #{book.author}</span>
+            .text-sm.text-gray-600 #{book.pages} pages · Format: #{book.format} · Status: #{book.status}
+            .mt-2
+              .w-full.bg-gray-100.h-3.rounded.overflow-hidden
+                .h-3.bg-green-500(style=`width:${book.percentage}%`)
+              .text-xs.text-gray-500.mt-1 #{book.percentage}% (#{book.pagesRead}/#{book.pages})
+          .text-right
+            if book.pages > 0 && book.pagesRead >= book.pages
+              span.inline-block.px-2.py-1.bg-green-100.text-green-800.rounded.text-sm Finished
+
+  else
+    p.text-gray-600 No books yet.
+
+  hr.my-6
+  .grid.grid-cols-1.md:grid-cols-2.gap-4
+    .p-4.bg-gray-50.rounded
+      .text-sm.text-gray-500 Total books finished
+      .text-2xl.font-bold #{totalFinished}
+    .p-4.bg-gray-50.rounded
+      .text-sm.text-gray-500 Total pages read
+      .text-2xl.font-bold #{totalPagesRead}
